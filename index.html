@@ -628,6 +628,14 @@
     </script>
     <script>
       (() => {
+        if (location.protocol !== "file:" && location.search.startsWith("?/")) {
+          const route = location.search.slice(1);
+          history.replaceState(history.state, "", route + location.hash);
+        }
+      })();
+    </script>
+    <script>
+      (() => {
         const dwight = {
           username: 'dwight',
           email: 'dwight@dlsjbc.edu.ph',

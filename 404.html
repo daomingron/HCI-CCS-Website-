@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <script>
+      (() => {
+        const locationUrl = new URL(window.location.href);
+        const marker = '/standalone-dwight/';
+        const markerIndex = locationUrl.pathname.indexOf(marker);
+
+        let appBase;
+        let route;
+
+        if (markerIndex !== -1) {
+          appBase = locationUrl.pathname.slice(0, markerIndex + marker.length);
+          route = locationUrl.pathname.slice(markerIndex + marker.length).replace(/^\/+/, '');
+        } else {
+          appBase = locationUrl.pathname.slice(0, locationUrl.pathname.lastIndexOf('/') + 1);
+          route = locationUrl.pathname.slice(appBase.length).replace(/^\/+/, '');
+        }
+
+        window.location.replace(locationUrl.origin + appBase + '?/' + route);
+      })();
+    </script>
+  </body>
+</html>
